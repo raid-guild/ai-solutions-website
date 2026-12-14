@@ -1,17 +1,9 @@
-# Workflow-first landing page — draft audit
+# Workflow-first landing page — release audit
 
-Scope: homepage and contact introduction only. Source files: `src/app/page.tsx`, `src/views/HomePage.tsx`, `src/components/HeroSection.tsx`, `src/components/WorkflowLandingSections.tsx`, `src/views/ContactPage.tsx`. See JSON for content fingerprint and validation evidence.
+Outcome: warning (no blocking content/security findings). Owner approved the free introduction, canonical host, rendered page, merge and production release. Exact source/package fingerprint is recorded in JSON. Actual production receipt must still be verified after merge.
 
-Outcome: warning; ready for code review only. Deployment remains gated on dependency security triage and explicit release approval. Updated reader-facing source fingerprint is recorded in JSON.
+Validation: five tests pass, including Zod 4 contact coercion and invalid fields; lint, TypeScript and Next 15.5.29 build pass. Chromium at 390px and 1440px verifies one H1, no horizontal overflow, approved homepage canonical and contact form navigation. Invalid API input returns 400 without notifications. Browser and temporary server closed.
 
-Final metadata revision: copy tests 3/3, lint, TypeScript and production build passed. Built initial HTML has exactly one canonical, matching og:url at https://ai.raidguild.org/, and no noindex. Source fingerprint matches. Visible copy/layout unchanged from previous browser checks. Security follow-up: https://github.com/raid-guild/ai-solutions-website/issues/30.
+Security issue #30: npm audit now reports zero vulnerabilities across production and development dependencies. Compatible lockfile updates include Next 15.5.29. Zod 4.6.7 and resolvers 5.9.2 required an explicit timestamp input type. PostCSS and typography selector parser overrides remove vulnerable nested versions without a Next major upgrade. Full email/Discord delivery was not exercised.
 
-Validation: 3/3 copy regression tests, lint, TypeScript and production build (9/9 generated static pages) passed. Chromium at 390px and 1440px: response 200, one H1, no horizontal overflow, introductory CTA reaches existing /contact form. Initial HTML contains the engineering offer, examples and FAQs. Screenshots captured locally; no real form submission. Browser and preview server closed. First check attempt lacked dev dependencies and failed; clean npm ci --include=dev resolved the environment before successful rerun. Existing Browserslist data warning remains.
-
-- Home title, description, Open Graph and Twitter descriptions now describe both engagement paths.
-- Native headings, visible FAQs and clearly labeled illustrative workflows; no invented case studies, prices or quantified results. No new FAQ schema emitted.
-- Existing `/contact` form and `/offerings` detail route retained. The free 20-minute introduction is separate from the existing Bootstrap readiness conversation and delivery schedule.
-- Owner approved ai.raidguild.org: homepage canonical and Open Graph URL now use https://ai.raidguild.org/. No host migration or redirects changed.
-- Owner accepted the introductory offer and rendered-page review, recorded in PR #29 comment 7711082736. No evidence section fabricated.
-- Contact API, delivery credentials, pricing, dependency versions and tracking scripts unchanged. No real inquiry submitted.
-- Production-only audit: 17 vulnerable packages (2 critical, 13 high, 2 moderate). Critical Next.js image-processing advisories require remediation or documented security-owner applicability assessment before release; Windows-specific Next.js and cross-spawn findings also need triage. Linux alone does not clear image-processing issues. Dependency manifests unchanged; handle upgrades in a separate security PR, without blind forced major upgrades.
+Title/description cover both offers. Homepage canonical and og:url are https://ai.raidguild.org/. Native headings and visible FAQs remain in initial HTML; no invented metrics, client evidence, prices or maintenance commitments. No new JSON-LD; article dates/author markup is not applicable to this service page. No domain migration or unrelated service changes. Site-wide duplicate host policy remains outside scope.

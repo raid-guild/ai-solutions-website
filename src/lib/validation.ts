@@ -14,7 +14,7 @@ const contactFieldsSchema = z.object({
 
 export const contactFormSchema = contactFieldsSchema.extend({
   website: z.string().optional(),
-  formStarted: z.coerce.number(),
+  formStarted: z.coerce.number<number>(),
 });
 
 export const contactApiSchema = contactFormSchema;
