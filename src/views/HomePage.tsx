@@ -3,15 +3,15 @@
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import BootstrapFitSection from "@/components/BootstrapFitSection";
-import AIBootstrapSection from "@/components/AIBootstrapSection";
+import WorkflowLandingSections from "@/components/WorkflowLandingSections";
 
 const Index = () => (
   <div className="noise-bg relative">
     <Navbar />
-    <HeroSection />
-    <BootstrapFitSection />
-    <AIBootstrapSection />
+    <main>
+      <HeroSection />
+      <WorkflowLandingSections />
+    </main>
 
     {/* Footer */}
     <footer className="border-t border-border py-8">
@@ -25,10 +25,10 @@ const Index = () => (
             height={24}
             className="h-6 w-6"
           />
-          AI Bootstrap for Owner-Led Businesses · RaidGuild
+          AI adoption and custom engineering · RaidGuild
         </span>
         <span className="font-mono text-xs text-muted-foreground/50">
-          Hands-on guidance, simple workflows, and practical AI habits.
+          Start with real work. Build what is useful.
         </span>
       </div>
     </footer>

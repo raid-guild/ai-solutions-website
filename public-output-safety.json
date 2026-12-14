@@ -1,0 +1,5 @@
+{
+  "sanitizedText": "Draft homepage and contact copy are contained in the scoped source files identified by seo-aeo-audit.json.",
+  "changes": [{"type":"rewrite","before":"Book a free 20-minute workflow call","after":"Request a free 20-minute call","reason":"The existing destination is an inquiry form; no booking calendar is configured."}],
+  "blockers": []
+}

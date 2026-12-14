@@ -31,7 +31,7 @@ const HeroSection = () => (
           transition={{ delay: 0.2 }}
           className="mb-5 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-accent md:mb-6 md:text-xs"
         >
-          AI Bootstrap for Owner-Led Businesses
+          AI adoption and custom engineering
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
@@ -39,9 +39,9 @@ const HeroSection = () => (
           transition={{ delay: 0.3, duration: 0.8 }}
           className="mb-6 font-heading text-5xl font-bold leading-[0.92] tracking-normal md:text-6xl lg:text-7xl"
         >
-          Upskill your
+          Give your team
           <span className="block text-primary text-glow-violet">
-            business with AI.
+            time back.
           </span>
         </motion.h1>
         <motion.p
@@ -50,9 +50,9 @@ const HeroSection = () => (
           transition={{ delay: 0.5, duration: 0.7 }}
           className="mb-7 max-w-xl text-lg leading-relaxed text-muted-foreground md:mb-8 md:text-xl"
         >
-          RaidGuild shows business owners how to use the latest AI tools on
-          real work. Whether it is a lean team or one person wearing every hat,
-          we help turn repeatable tasks into workflows you can own.
+          RaidGuild helps you put AI to work on the tasks that slow your business
+          down. We work alongside your team or build custom software around the
+          way you operate.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -61,9 +61,9 @@ const HeroSection = () => (
           className="mb-8 space-y-3 md:mb-10"
         >
           {[
-            "Spot the repeated tasks costing time",
-            "Practice useful AI habits on real work",
-            "Turn known paths into workflows people trust",
+            "Start with one recurring task",
+            "Use existing tools where they fit",
+            "Agree where human review belongs",
           ].map((point) => (
             <div key={point} className="flex items-center gap-3">
               <div className="w-1.5 h-1.5 rounded-full bg-primary" />
@@ -86,7 +86,7 @@ const HeroSection = () => (
                 className="px-8"
                 asChild
               >
-                <Link href="/contact">Talk to a Builder</Link>
+                <Link href="/contact">Request a free 20-minute call</Link>
               </Button>
               <Button
                 size="lg"
@@ -94,12 +94,13 @@ const HeroSection = () => (
                 className="border-accent/40 px-8 text-accent hover:bg-accent/10"
                 asChild
               >
-                <Link href="/offerings">See How It Works</Link>
+                <Link href="#engagements">Find your starting point</Link>
               </Button>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-              Built for owners and teams who want practical AI help without
-              turning adoption into a big technical project.
+              Bring a process you want to improve. Send an inquiry and we’ll
+              follow up to arrange a conversation about your tools, bottlenecks
+              and possible next steps.
             </p>
           </div>
         </motion.div>

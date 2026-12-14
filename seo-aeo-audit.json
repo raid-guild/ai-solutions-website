@@ -1,0 +1,24 @@
+{
+  "outcome": "warning",
+  "readiness": "release_authorized",
+  "finalValidation": "5/5 tests, lint, types, Next 15.5.29 production build and 390px/1440px browser checks pass; canonical matches approved host. Invalid contact API input returns 400 without sending notifications. npm audit reports zero vulnerabilities.",
+  "auditedContentSha256": "f9e1121fd67603e57929c45a547854a018b5e9cb93af7d96eb04c22b3391dc11",
+  "fingerprintMethod": "SHA256 of ordered path + newline + UTF8 contents, entries joined by newline",
+  "files": ["src/app/page.tsx", "src/app/layout.tsx", "src/views/HomePage.tsx", "src/components/HeroSection.tsx", "src/components/Navbar.tsx", "src/components/WorkflowLandingSections.tsx", "src/views/ContactPage.tsx", "src/lib/validation.ts", "package.json", "package-lock.json"],
+  "baseSha": "122951e57cf8a777ed3f302ca7e662969ab1d788",
+  "checks": [
+    {"name":"live baseline", "status":"passed", "evidence":"Both ai.raidguild.org and raidguild.ai returned 200 and the current AI Bootstrap headline during preflight."},
+    {"name":"regression tests", "status":"passed", "evidence":"node --test tests/*.mjs: 5/5 passed, including Zod 4 timestamp coercion and invalid field errors"},
+    {"name":"lint and types", "status":"passed", "evidence":"npm run lint and node_modules/.bin/tsc --noEmit completed successfully after installing dev dependencies"},
+    {"name":"production build", "status":"passed", "evidence":"npm run build: Next 15.5.29 generated 9/9 static pages"},
+    {"name":"browser and initial HTML", "status":"passed", "evidence":"Chromium 390px and 1440px: HTTP 200, one H1, no horizontal overflow, CTA reaches /contact and form present; initial HTML includes engineering offer, examples and FAQs. No form submitted. Contexts/browser closed and local server stopped."},
+    {"name":"structured data", "status":"not_applicable", "evidence":"No new JSON-LD added; FAQ answers are directly visible."},
+    {"name":"canonical", "status":"passed", "evidence":"Owner approved https://ai.raidguild.org/. Homepage canonical and Open Graph URL use that absolute URL; regression assertions added."}
+  ],
+  "blockers": [],
+  "ownerApproval": "Offer, canonical host and rendered page accepted in chat, recorded at PR #29 issuecomment-7711082736; follow-up implementation and review readiness authorized.",
+  "releaseBlockers": [],
+  "warnings": ["No approved client outcome evidence added; examples explicitly illustrative", "No actual email/Discord notification sent during testing"],
+  "releaseApproval": "Owner requested resolve #30 and push to prod after previously authorizing merge.",
+  "publicationAuthorized": true
+}

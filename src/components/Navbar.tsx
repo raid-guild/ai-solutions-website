@@ -69,7 +69,7 @@ const Navbar = () => {
             className="border-accent/40 px-3 text-[10px] text-accent hover:bg-accent/10 sm:text-xs"
             asChild
           >
-            <Link href="/contact">Talk to a Builder</Link>
+            <Link href="/contact">Request a call</Link>
           </Button>
         </div>
       </div>
