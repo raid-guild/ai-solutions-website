@@ -39,15 +39,16 @@ const ContactPage = () => (
               Talk to a Builder
             </p>
             <h1 className="mb-6 max-w-3xl font-heading text-4xl font-bold leading-[1.08] tracking-tight md:text-5xl lg:text-6xl">
-              Tell us where computer work slows your team down.{" "}
+              Bring one recurring task.{" "}
               <span className="text-primary text-glow-teal">
-                We will help you find a practical AI starting point.
+                Let’s find out what is worth simplifying.
               </span>
             </h1>
             <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Send your email and we will follow up like humans. If you want,
-              add a quick snapshot of the tools, tasks, and screen-heavy work
-              your team wants to make easier.
+              Request a free 20-minute workflow call. Share your email and, if
+              you like, the task and tools involved. We’ll follow up to arrange
+              the conversation. Use a non-sensitive example; please don’t send
+              client records, passwords or confidential documents.
             </p>
           </div>
 
