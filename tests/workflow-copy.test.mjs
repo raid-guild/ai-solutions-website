@@ -24,4 +24,6 @@ test('homepage metadata reflects both offers', () => {
   assert.ok(page.includes('AI Workflows & Custom Engineering'));
   assert.ok(page.includes('openGraph:'));
   assert.ok(page.includes('twitter:'));
+  assert.ok(page.includes('canonical: "https://ai.raidguild.org/"'));
+  assert.ok(page.includes('url: "https://ai.raidguild.org/"'));
 });

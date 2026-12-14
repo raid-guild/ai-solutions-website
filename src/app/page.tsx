@@ -6,7 +6,8 @@ const description = "Practical AI adoption and custom engineering from RaidGuild
 export const metadata: Metadata = {
   title: "AI Workflows & Custom Engineering | RaidGuild",
   description,
-  openGraph: { title: "Give your team time back. | RaidGuild", description, type: "website" },
+  alternates: { canonical: "https://ai.raidguild.org/" },
+  openGraph: { title: "Give your team time back. | RaidGuild", description, type: "website", url: "https://ai.raidguild.org/" },
   twitter: { card: "summary", title: "Give your team time back. | RaidGuild", description },
 };
 

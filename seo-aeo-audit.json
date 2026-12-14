@@ -1,6 +1,8 @@
 {
-  "outcome": "blocked",
-  "auditedContentSha256": "0dc8a35cc0732821aeac54c46ba33df4c69f303513fb80d30bc1bbc1875758a2",
+  "outcome": "warning",
+  "readiness": "code_review_only",
+  "finalValidation": "3/3 tests, lint, tsc --noEmit and production build passed; built HTML has exactly one canonical, matching og:url and no noindex; fingerprint matches. Security follow-up issue #30.",
+  "auditedContentSha256": "ef2fcf062b8b095753f05b39df6c5d99d626db43a58c98091840a3809d94a530",
   "fingerprintMethod": "SHA256 of ordered path + newline + UTF8 contents, entries joined by newline",
   "files": ["src/app/page.tsx", "src/app/layout.tsx", "src/views/HomePage.tsx", "src/components/HeroSection.tsx", "src/components/Navbar.tsx", "src/components/WorkflowLandingSections.tsx", "src/views/ContactPage.tsx"],
   "baseSha": "122951e57cf8a777ed3f302ca7e662969ab1d788",
@@ -11,9 +13,11 @@
     {"name":"production build", "status":"passed", "evidence":"npm run build: Next 15.5.19 generated 9/9 static pages"},
     {"name":"browser and initial HTML", "status":"passed", "evidence":"Chromium 390px and 1440px: HTTP 200, one H1, no horizontal overflow, CTA reaches /contact and form present; initial HTML includes engineering offer, examples and FAQs. No form submitted. Contexts/browser closed and local server stopped."},
     {"name":"structured data", "status":"not_applicable", "evidence":"No new JSON-LD added; FAQ answers are directly visible."},
-    {"name":"canonical", "status":"pendingUntilCms", "evidence":"Both hosts serve the site; owner must confirm canonical host before release."}
+    {"name":"canonical", "status":"passed", "evidence":"Owner approved https://ai.raidguild.org/. Homepage canonical and Open Graph URL use that absolute URL; regression assertions added."}
   ],
-  "blockers": ["Owner approval of final copy/layout, custom engineering scope and introductory-call offer", "Canonical-host decision before publication"],
+  "blockers": [],
+  "ownerApproval": "Offer, canonical host and rendered page accepted in chat, recorded at PR #29 issuecomment-7711082736; follow-up implementation and review readiness authorized.",
+  "releaseBlockers": ["Production dependency audit reports 17 vulnerable packages: 2 critical, 13 high, 2 moderate. Critical Next.js image-processing and Windows-specific issues require security remediation or documented applicability assessment before deployment."],
   "warnings": ["No approved client outcome evidence added", "Dependency audit reports 29 advisories (11 moderate, 16 high, 2 critical); dependency files unchanged", "First validation attempt lacked development dependencies; rerun after npm ci --include=dev required"],
   "publicationAuthorized": false
 }
