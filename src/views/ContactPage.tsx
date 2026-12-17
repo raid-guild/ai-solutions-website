@@ -50,6 +50,10 @@ const ContactPage = () => (
               the conversation. Use a non-sensitive example; please don’t send
               client records, passwords or confidential documents.
             </p>
+            <p className="mt-4 max-w-xl text-muted-foreground">
+              This 20-minute introduction is separate from the 30-minute
+              readiness conversation offered when scoping AI Bootstrap.
+            </p>
           </div>
 
           <ContactForm />

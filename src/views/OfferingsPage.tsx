@@ -34,7 +34,11 @@ const Offerings = () => (
     <Navbar />
 
     <main className="relative z-10">
-      <section className="relative pt-32 pb-20 md:pt-40 md:pb-28">
+      <div className="mx-auto max-w-7xl px-6 pt-28 text-muted-foreground">
+        <p>The free 20-minute introductory call is separate from the 30-minute Bootstrap readiness conversation below. Start with an introduction to see if there is a fit, then explore readiness if scoping Bootstrap.</p>
+        <p className="mt-3">Need custom AI engineering instead? <Link href="/#engagements" className="underline">Compare our engagement paths</Link> for purpose-built applications, integrations and workflows.</p>
+      </div>
+      <section className="relative pt-12 pb-20 md:pt-16 md:pb-28">
         <div className="absolute inset-0 opacity-[0.07]" aria-hidden="true">
           <svg
             className="h-full w-full"
