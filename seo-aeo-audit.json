@@ -1,24 +1,21 @@
 {
   "outcome": "warning",
-  "readiness": "release_authorized",
-  "finalValidation": "5/5 tests, lint, types, Next 15.5.29 production build and 390px/1440px browser checks pass; canonical matches approved host. Invalid contact API input returns 400 without sending notifications. npm audit reports zero vulnerabilities.",
-  "auditedContentSha256": "f9e1121fd67603e57929c45a547854a018b5e9cb93af7d96eb04c22b3391dc11",
+  "readiness": "owner_authorized_release",
+  "publicationAuthorized": true,
+  "auditedContentSha256": "019966cc84433c51e004bf5f0dd91417b0f899c9af927e57700860a344dc4163",
   "fingerprintMethod": "SHA256 of ordered path + newline + UTF8 contents, entries joined by newline",
-  "files": ["src/app/page.tsx", "src/app/layout.tsx", "src/views/HomePage.tsx", "src/components/HeroSection.tsx", "src/components/Navbar.tsx", "src/components/WorkflowLandingSections.tsx", "src/views/ContactPage.tsx", "src/lib/validation.ts", "package.json", "package-lock.json"],
-  "baseSha": "122951e57cf8a777ed3f302ca7e662969ab1d788",
+  "files": ["next.config.mjs", "public/robots.txt", "src/app/sitemap.ts", "src/app/page.tsx", "src/app/offerings/page.tsx", "src/app/contact/page.tsx", "src/app/not-found.tsx", "src/lib/site-identity.ts", "src/components/WorkflowLandingSections.tsx", "src/views/OfferingsPage.tsx", "src/views/ContactPage.tsx"],
   "checks": [
-    {"name":"live baseline", "status":"passed", "evidence":"Both ai.raidguild.org and raidguild.ai returned 200 and the current AI Bootstrap headline during preflight."},
-    {"name":"regression tests", "status":"passed", "evidence":"node --test tests/*.mjs: 5/5 passed, including Zod 4 timestamp coercion and invalid field errors"},
-    {"name":"lint and types", "status":"passed", "evidence":"npm run lint and node_modules/.bin/tsc --noEmit completed successfully after installing dev dependencies"},
-    {"name":"production build", "status":"passed", "evidence":"npm run build: Next 15.5.29 generated 9/9 static pages"},
-    {"name":"browser and initial HTML", "status":"passed", "evidence":"Chromium 390px and 1440px: HTTP 200, one H1, no horizontal overflow, CTA reaches /contact and form present; initial HTML includes engineering offer, examples and FAQs. No form submitted. Contexts/browser closed and local server stopped."},
-    {"name":"structured data", "status":"not_applicable", "evidence":"No new JSON-LD added; FAQ answers are directly visible."},
-    {"name":"canonical", "status":"passed", "evidence":"Owner approved https://ai.raidguild.org/. Homepage canonical and Open Graph URL use that absolute URL; regression assertions added."}
+    {"name":"validation", "status":"pass", "evidence":"Lint, TypeScript, five existing tests and final production build passed. SEO HTTP script passed redirect/query, discovery, raw metadata/entity, 404 checks; Chromium 390/1440px passed one H1 and no overflow on all three routes. Servers and browser closed."},
+    {"name":"discovery", "status":"pass", "evidence":"Sitemap exposes only /, /offerings, /contact; robots references the canonical sitemap. No invented modification dates."},
+    {"name":"metadata", "status":"pass", "evidence":"Offerings and contact define self-canonicals and OG title, description, URL and website type; 404 defines error-specific metadata and noindex."},
+    {"name":"entity", "status":"pass", "evidence":"Organization matches https://www.raidguild.org/ published JSON-LD, including knowsAbout and contactPoint; visible identity/link added. Logo URL returned 200."},
+    {"name":"offer clarity", "status":"pass", "evidence":"Three routes distinguish introductory 20-minute call from 30-minute readiness; custom engineering links to /#engagements."},
+    {"name":"host redirect", "status":"warning", "evidence":"Next.js permanent redirect covers raidguild.ai and www.raidguild.ai. Owner accepted application-level redirect; live host/path/query verification follows deployment."},
+    {"name":"proof and social image", "status":"not_applicable", "evidence":"Case study, social image and llms.txt explicitly excluded."}
   ],
   "blockers": [],
-  "ownerApproval": "Offer, canonical host and rendered page accepted in chat, recorded at PR #29 issuecomment-7711082736; follow-up implementation and review readiness authorized.",
+  "warnings": ["Local checks are not live deployment evidence.", "Main website links require separate repository work.", "Indexing and answer-engine visibility not measured."],
   "releaseBlockers": [],
-  "warnings": ["No approved client outcome evidence added; examples explicitly illustrative", "No actual email/Discord notification sent during testing"],
-  "releaseApproval": "Owner requested resolve #30 and push to prod after previously authorizing merge.",
-  "publicationAuthorized": true
+  "releaseApproval": "Owner requested fix all that and deploy; post-deployment verification remains required."
 }

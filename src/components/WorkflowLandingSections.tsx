@@ -28,6 +28,10 @@ const body = "text-lg leading-relaxed text-muted-foreground";
 
 export default function WorkflowLandingSections() {
   return <>
+    <section className="mx-auto max-w-7xl px-6 py-8 text-muted-foreground">
+      <p>AI Solutions is part of <Link href="https://www.raidguild.org/" className="underline">RaidGuild</Link>, a builder-owned web3 and applied-AI development collective, run as a DAO since 2019.</p>
+      <p className="mt-3">Start with a free 20-minute introduction to see if there is a fit. The 30-minute Bootstrap readiness conversation is a separate next step if we explore that program together.</p>
+    </section>
     <section className={section} aria-labelledby="bottlenecks">
       <h2 id="bottlenecks" className={heading}>Where does the work get stuck?</h2>
       <div className={`max-w-3xl space-y-5 ${body}`}>
