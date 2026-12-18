@@ -1,6 +1,6 @@
 # Technical SEO/AEO audit
 
-Outcome: warning; draft PR only, not publication approval. Exact source fingerprint and ordered file list are in `seo-aeo-audit.json`.
+Outcome: warning; owner authorized fixes, merge and deployment. Exact source fingerprint and ordered file list are in `seo-aeo-audit.json`. Both legacy host names are covered by the redirect rule; production verification follows deployment.
 
 Sitemap includes the three requested routes without fabricated dates; robots references it. Offerings/contact have canonical and Open Graph metadata; 404 is noindex. Homepage structured data shares the main RaidGuild identity including its published additional fields. Visible copy links to the collective and distinguishes the call lengths. No client outcomes or commercial commitments added.
 

@@ -13,13 +13,15 @@ try {
     await setTimeout(500);
   }
   assert.ok(ready, 'production server started');
+  for (const host of ['raidguild.ai', 'www.raidguild.ai']) {
   for (const path of ['/', '/offerings?source=test', '/contact?x=one%20two']) {
     const response = await new Promise((resolve, reject) => {
-      const req = request(base + path, { headers: { host: 'raidguild.ai' } }, res => { res.resume(); resolve(res); });
+      const req = request(base + path, { headers: { host } }, res => { res.resume(); resolve(res); });
       req.on('error', reject); req.end();
     });
     assert.equal(response.statusCode, 308);
     assert.equal(new URL(response.headers.location).href, 'https://ai.raidguild.org' + path);
+  }
   }
   const sitemap = await fetch(base + '/sitemap.xml');
   assert.equal(sitemap.status, 200);

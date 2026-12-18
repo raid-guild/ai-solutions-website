@@ -2,7 +2,12 @@
 const nextConfig = {
   reactStrictMode: true,
   async redirects() {
-    return [{ source: "/:path*", has: [{ type: "host", value: "raidguild.ai" }], destination: "https://ai.raidguild.org/:path*", permanent: true }];
+    return ["raidguild.ai", "www.raidguild.ai"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host", value: host }],
+      destination: "https://ai.raidguild.org/:path*",
+      permanent: true,
+    }));
   },
   images: {
     remotePatterns: [

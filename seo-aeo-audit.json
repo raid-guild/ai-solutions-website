@@ -1,8 +1,8 @@
 {
   "outcome": "warning",
-  "readiness": "draft_pr",
-  "publicationAuthorized": false,
-  "auditedContentSha256": "7767538b318f9c7af0d284f70acbdff2b182ff07325bf1d2786b65347250b847",
+  "readiness": "owner_authorized_release",
+  "publicationAuthorized": true,
+  "auditedContentSha256": "019966cc84433c51e004bf5f0dd91417b0f899c9af927e57700860a344dc4163",
   "fingerprintMethod": "SHA256 of ordered path + newline + UTF8 contents, entries joined by newline",
   "files": ["next.config.mjs", "public/robots.txt", "src/app/sitemap.ts", "src/app/page.tsx", "src/app/offerings/page.tsx", "src/app/contact/page.tsx", "src/app/not-found.tsx", "src/lib/site-identity.ts", "src/components/WorkflowLandingSections.tsx", "src/views/OfferingsPage.tsx", "src/views/ContactPage.tsx"],
   "checks": [
@@ -11,10 +11,11 @@
     {"name":"metadata", "status":"pass", "evidence":"Offerings and contact define self-canonicals and OG title, description, URL and website type; 404 defines error-specific metadata and noindex."},
     {"name":"entity", "status":"pass", "evidence":"Organization matches https://www.raidguild.org/ published JSON-LD, including knowsAbout and contactPoint; visible identity/link added. Logo URL returned 200."},
     {"name":"offer clarity", "status":"pass", "evidence":"Three routes distinguish introductory 20-minute call from 30-minute readiness; custom engineering links to /#engagements."},
-    {"name":"host redirect", "status":"warning", "evidence":"Next.js host-conditioned permanent redirect is application-level, not an edge configuration change; production verification required."},
+    {"name":"host redirect", "status":"warning", "evidence":"Next.js permanent redirect covers raidguild.ai and www.raidguild.ai. Owner accepted application-level redirect; live host/path/query verification follows deployment."},
     {"name":"proof and social image", "status":"not_applicable", "evidence":"Case study, social image and llms.txt explicitly excluded."}
   ],
   "blockers": [],
   "warnings": ["Local checks are not live deployment evidence.", "Main website links require separate repository work.", "Indexing and answer-engine visibility not measured."],
-  "releaseBlockers": ["PR approval and live host/path/query verification after deployment."]
+  "releaseBlockers": [],
+  "releaseApproval": "Owner requested fix all that and deploy; post-deployment verification remains required."
 }
