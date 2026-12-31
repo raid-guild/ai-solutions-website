@@ -18,3 +18,7 @@ Validation: `npm run lint`, `tsc --noEmit`, `node --test tests/*.test.mjs`, `npm
 - Main website follow-up: replace homepage `https://raidguild.ai` with `https://ai.raidguild.org/`; replace the AI-workflows page link `https://raidguild.ai/offerings` with `https://ai.raidguild.org/offerings`.
 - Verify live sitemap/robots/raw metadata after deployment, then indexing in Search Console. AI-search visibility not measured.
 - Existing service copy preserved; no prose copied from the main AI-workflows page. Approved project proof remains separate.
+# Merge verification — 2026-12-31
+
+Current source `4137783a09fd55073662c06e8cb09fe9f2aab8ab`: five tests, full lint, TypeScript and production build pass. Parsed generated homepage JSON-LD verifies the exact approved entity description, shared Organization ID and AI sameAs. Offerings/contact self-canonicals remain intact. Clean include-dev installation was required; initial commands before installation finished were discarded, not counted as passes. No visual comparison (JSON-LD-only change), no parity or live deployment claim. Owner authorized merge; audit outcome warning with no remaining blocking source findings. The draft-stage notes below are historical and superseded by this entry.
+
