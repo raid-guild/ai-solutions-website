@@ -1,11 +1,19 @@
 {
-  "outcome": "warning",
-  "readiness": "owner_authorized_release",
-  "publicationAuthorized": true,
-  "auditedContentSha256": "019966cc84433c51e004bf5f0dd91417b0f899c9af927e57700860a344dc4163",
+  "outcome": "blocked",
+  "readiness": "draft_pending_current_revision_validation",
+  "publicationAuthorized": false,
+  "currentRevision": {
+    "scope": "Exact owner-approved Organization description and AI URL sameAs only",
+    "baseRevision": "b890fb4201eced806822121230420efea8699fd8",
+    "file": "src/lib/site-identity.ts",
+    "sha256": "64f98e108f82bc1f4252d1e80c951699bba22842e9c293f35c969a905f77792d",
+    "sourceTests": "node --test tests/site-identity.test.mjs tests/workflow-copy.test.mjs: 5/5 passed; git diff --check passed",
+    "pending": ["full lint and build", "rendered JSON-LD", "production verification"]
+  },
+  "priorReleaseAuditedContentSha256": "019966cc84433c51e004bf5f0dd91417b0f899c9af927e57700860a344dc4163",
   "fingerprintMethod": "SHA256 of ordered path + newline + UTF8 contents, entries joined by newline",
   "files": ["next.config.mjs", "public/robots.txt", "src/app/sitemap.ts", "src/app/page.tsx", "src/app/offerings/page.tsx", "src/app/contact/page.tsx", "src/app/not-found.tsx", "src/lib/site-identity.ts", "src/components/WorkflowLandingSections.tsx", "src/views/OfferingsPage.tsx", "src/views/ContactPage.tsx"],
-  "checks": [
+  "priorReleaseChecks_notCurrentRevisionEvidence": [
     {"name":"validation", "status":"pass", "evidence":"Lint, TypeScript, five existing tests and final production build passed. SEO HTTP script passed redirect/query, discovery, raw metadata/entity, 404 checks; Chromium 390/1440px passed one H1 and no overflow on all three routes. Servers and browser closed."},
     {"name":"discovery", "status":"pass", "evidence":"Sitemap exposes only /, /offerings, /contact; robots references the canonical sitemap. No invented modification dates."},
     {"name":"metadata", "status":"pass", "evidence":"Offerings and contact define self-canonicals and OG title, description, URL and website type; 404 defines error-specific metadata and noindex."},
@@ -14,8 +22,8 @@
     {"name":"host redirect", "status":"warning", "evidence":"Next.js permanent redirect covers raidguild.ai and www.raidguild.ai. Owner accepted application-level redirect; live host/path/query verification follows deployment."},
     {"name":"proof and social image", "status":"not_applicable", "evidence":"Case study, social image and llms.txt explicitly excluded."}
   ],
-  "blockers": [],
+  "blockers": ["Full lint, build and rendered JSON-LD checks remain pending for current source revision. Prior release checks below do not validate this revision."],
   "warnings": ["Local checks are not live deployment evidence.", "Main website links require separate repository work.", "Indexing and answer-engine visibility not measured."],
-  "releaseBlockers": [],
-  "releaseApproval": "Owner requested fix all that and deploy; post-deployment verification remains required."
+  "releaseBlockers": ["Current revision validation pending"],
+  "releaseApproval": "Draft only; no current revision deployment performed."
 }

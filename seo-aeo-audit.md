@@ -1,6 +1,12 @@
 # Technical SEO/AEO audit
 
-Outcome: warning; owner authorized fixes, merge and deployment. Exact source fingerprint and ordered file list are in `seo-aeo-audit.json`. Both legacy host names are covered by the redirect rule; production verification follows deployment.
+Outcome: **blocked for current revision pending full validation**. This bounded update changes only the Organization description to the exact owner-supplied wording and adds `https://ai.raidguild.org/` to `sameAs`. Shared Organization ID, root URL and WebSite publisher reference are unchanged. No client quotes, ownership/start-time terms, crawler settings, dates, images or other site copy changed.
+
+Current source `src/lib/site-identity.ts` SHA256: `64f98e108f82bc1f4252d1e80c951699bba22842e9c293f35c969a905f77792d`. `node --test tests/site-identity.test.mjs tests/workflow-copy.test.mjs` passed 5/5; `git diff --check` passed. Full lint, build, rendered JSON-LD and production checks remain pending. Source checks do not establish publication readiness or improved AI-search visibility.
+
+## Prior release evidence (not current revision validation)
+
+The notes below describe the previous technical SEO release, not checks rerun for this entity update.
 
 Sitemap includes the three requested routes without fabricated dates; robots references it. Offerings/contact have canonical and Open Graph metadata; 404 is noindex. Homepage structured data shares the main RaidGuild identity including its published additional fields. Visible copy links to the collective and distinguishes the call lengths. No client outcomes or commercial commitments added.
 
