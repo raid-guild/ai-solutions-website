@@ -1,11 +1,30 @@
 {
   "outcome": "warning",
-  "readiness": "owner_authorized_release",
+  "readiness": "current_source_locally_verified_merge_authorized",
   "publicationAuthorized": true,
-  "auditedContentSha256": "019966cc84433c51e004bf5f0dd91417b0f899c9af927e57700860a344dc4163",
+  "verifiedSourceRevision": "4137783a09fd55073662c06e8cb09fe9f2aab8ab",
+  "currentVerification": {
+    "tests": "5/5 pass",
+    "lint": "npm run lint passed",
+    "types": "tsc --noEmit --incremental false passed",
+    "build": "npm run build passed, 7 static pages",
+    "renderedJsonLd": "Built homepage JSON-LD parsed successfully: exact approved description, shared Organization @id and AI sameAs verified. Offerings/contact self-canonicals retained.",
+    "history": "Initial commands ran before install completed and lacked dev tools; discarded. Clean npm ci --include=dev followed by lint, types and build all passed.",
+    "browser": "No visual comparison; entity JSON-LD-only source change, no parity claim",
+    "live": "Not yet checked after merge"
+  },
+  "currentRevision": {
+    "scope": "Exact owner-approved Organization description and AI URL sameAs only",
+    "baseRevision": "b890fb4201eced806822121230420efea8699fd8",
+    "file": "src/lib/site-identity.ts",
+    "sha256": "64f98e108f82bc1f4252d1e80c951699bba22842e9c293f35c969a905f77792d",
+    "sourceTests": "node --test tests/site-identity.test.mjs tests/workflow-copy.test.mjs: 5/5 passed; git diff --check passed",
+    "pending": ["production verification after merge"]
+  },
+  "priorReleaseAuditedContentSha256": "019966cc84433c51e004bf5f0dd91417b0f899c9af927e57700860a344dc4163",
   "fingerprintMethod": "SHA256 of ordered path + newline + UTF8 contents, entries joined by newline",
   "files": ["next.config.mjs", "public/robots.txt", "src/app/sitemap.ts", "src/app/page.tsx", "src/app/offerings/page.tsx", "src/app/contact/page.tsx", "src/app/not-found.tsx", "src/lib/site-identity.ts", "src/components/WorkflowLandingSections.tsx", "src/views/OfferingsPage.tsx", "src/views/ContactPage.tsx"],
-  "checks": [
+  "priorReleaseChecks_notCurrentRevisionEvidence": [
     {"name":"validation", "status":"pass", "evidence":"Lint, TypeScript, five existing tests and final production build passed. SEO HTTP script passed redirect/query, discovery, raw metadata/entity, 404 checks; Chromium 390/1440px passed one H1 and no overflow on all three routes. Servers and browser closed."},
     {"name":"discovery", "status":"pass", "evidence":"Sitemap exposes only /, /offerings, /contact; robots references the canonical sitemap. No invented modification dates."},
     {"name":"metadata", "status":"pass", "evidence":"Offerings and contact define self-canonicals and OG title, description, URL and website type; 404 defines error-specific metadata and noindex."},
@@ -17,5 +36,5 @@
   "blockers": [],
   "warnings": ["Local checks are not live deployment evidence.", "Main website links require separate repository work.", "Indexing and answer-engine visibility not measured."],
   "releaseBlockers": [],
-  "releaseApproval": "Owner requested fix all that and deploy; post-deployment verification remains required."
+  "releaseApproval": "Owner explicitly requested merge; current source checks pass. No live deployment claim."
 }
